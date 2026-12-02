@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pustaka Digital — Galeri, Soundtrack &amp; Buku PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-nav="explore" type="button">
+        <span class="brand-mark">PD</span>
+        <span class="brand-text">
+          <strong>Pustaka Digital</strong>
+          <small>Galeri &bull; Soundtrack &bull; Arkib PDF</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-btn active" data-nav="explore" type="button">Teroka</button>
+        <button class="nav-btn" data-nav="gallery" type="button">Galeri</button>
+        <button class="nav-btn" data-nav="audio" type="button">Soundtrack &amp; Lagu</button>
+        <button class="nav-btn" data-nav="pdf" type="button">Buku PDF</button>
+        <button class="nav-btn" data-nav="albums" type="button">Album</button>
+        <button class="nav-btn hidden" data-nav="studio" id="navStudio" type="button">Profil &amp; Studio</button>
+        <button class="nav-btn nav-admin hidden" data-nav="admin" id="navAdmin" type="button">Superadmin</button>
+      </nav>
+
+      <div class="topbar-actions" id="authActions">
+        <button class="btn btn-ghost" id="btnOpenLogin" type="button">Log Masuk</button>
+        <button class="btn btn-primary" id="btnOpenRegister" type="button">Daftar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" id="searchToolbar">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Cari tajuk, artis, penulis, kategori..." />
+        <select id="sortSelect" aria-label="Susunan">
+          <option value="newest">Terkini</option>
+          <option value="popular">Paling Disukai</option>
+        </select>
+        <button class="btn btn-secondary" id="btnSearch" type="button">Cari</button>
+      </div>
+      <div class="quick-actions">
+        <button class="btn btn-primary hidden" id="btnQuickUpload" type="button">+ Muat Naik</button>
+      </div>
+    </section>
+
+    <div id="viewRoot"></div>
+  </main>
+
+  <!-- Pemain Audio Bawah (Persistent Soundtrack Player) -->
+  <aside class="audio-dock hidden" id="audioDock" aria-label="Pemain Soundtrack">
+    <div class="audio-dock-inner">
+      <div class="dock-track-info">
+        <img id="dockCover" src="" alt="Kulit lagu" class="dock-cover hidden" />
+        <div class="dock-cover-fallback" id="dockCoverFallback">&#9835;</div>
+        <div class="dock-meta">
+          <strong id="dockTitle">Tiada lagu dimainkan</strong>
+          <small id="dockArtist">—</small>
+        </div>
+      </div>
+
+      <div class="dock-controls">
+        <div class="dock-buttons">
+          <button class="icon-btn" id="btnPrevTrack" title="Sebelum" type="button">&#9198;</button>
+          <button class="icon-btn play-main" id="btnPlayPause" title="Main / Jeda" type="button">&#9654;</button>
+          <button class="icon-btn" id="btnNextTrack" title="Seterusnya" type="button">&#9197;</button>
+        </div>
+        <div class="dock-progress">
+          <span id="dockCurrentTime">0:00</span>
+          <input type="range" id="dockSeek" min="0" max="100" value="0" />
+          <span id="dockDuration">0:00</span>
+        </div>
+      </div>
+
+      <div class="dock-right">
+        <span class="queue-pill" id="dockQueueLabel">1 / 1</span>
+        <input type="range" id="dockVolume" min="0" max="1" step="0.02" value="0.85" title="Kelantangan" />
+        <button class="icon-btn" id="btnCloseDock" title="Tutup pemain" type="button">&times;</button>
+      </div>
+    </div>
+    <audio id="globalAudio" preload="metadata"></audio>
+  </aside>
+
+  <!-- Modal Umum (Auth, Item Detail / Lightbox / PDF Viewer, Edit, Soundtrack/Album) -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

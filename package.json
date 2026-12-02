@@ -1,0 +1,17 @@
+{
+  "name": "pustaka-online-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online Library with Photo Gallery, Song Soundtracks, and PDF Books on Cloudflare Workers, R2, and Neon PostgreSQL",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

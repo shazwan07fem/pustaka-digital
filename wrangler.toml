@@ -1,0 +1,24 @@
+name = "pustaka-online-library"
+main = "src/index.js"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "pustaka-media"
+
+[vars]
+# Tetapkan email anda di sini supaya akaun ini automatik menjadi Superadmin semasa mendaftar/log masuk
+SUPERADMIN_EMAIL = "shazwanshahrizat07@gmail.com"
+APP_NAME = "Pustaka Digital"
+
+# Rahsia (Secrets) — JANGAN letak nilai sebenar dalam wrangler.toml.
+# Jalankan arahan berikut sebelum deploy:
+#   npx wrangler secret put DATABASE_URL
+#   npx wrangler secret put JWT_SECRET
+#   npx wrangler secret put SUPERADMIN_SETUP_KEY

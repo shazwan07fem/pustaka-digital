@@ -1,0 +1,5 @@
+# Salin fail ini kepada .dev.vars untuk pembangunan setempat (wrangler dev)
+DATABASE_URL="postgresql://USER:PASSWORD@ep-xxxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
+JWT_SECRET="gantikan-dengan-kunci-rahsia-panjang-anda-sekurang-kurangnya-32-aksara"
+SUPERADMIN_EMAIL="email-anda@example.com"
+SUPERADMIN_SETUP_KEY="kunci-setup-superadmin-pilihan"

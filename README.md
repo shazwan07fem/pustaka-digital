@@ -36,7 +36,7 @@ npm install
 Log masuk ke Wrangler dan cipta bucket R2:
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create pustaka-media
+npx wrangler r2 bucket create wanlibrary
 ```
 
 Kemaskini `SUPERADMIN_EMAIL` dalam `wrangler.toml` kepada emel anda, kemudian tetapkan rahsia (*secrets*):
